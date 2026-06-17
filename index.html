@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lopes Homeschool — Daily Work Log (prototype)</title>
+<style>
+  :root {
+    --teal: #1d7d74; --teal-dark: #16635c; --cream: #f4efe6;
+    --ink: #21302e; --muted: #6b7a78; --line: #dde4e3; --bg: #eef2f1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 0 0 110px;
+  }
+  .shell { max-width: 470px; margin: 0 auto; }
+  .demo {
+    background: #fff7e6; color: #8a6d1f; border-bottom: 1px solid #efdca9;
+    font-size: 13px; text-align: center; padding: 8px 14px; line-height: 1.4;
+  }
+  header { background: var(--teal); color: #fff; padding: 18px 18px 16px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header p { margin: 3px 0 0; font-size: 13px; opacity: .85; }
+  .pad { padding: 12px 14px 0; }
+  .datebar {
+    display: flex; gap: 10px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  input[type=date] {
+    font-size: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+    background: #fff; color: inherit; flex: 1; min-width: 0; font-family: inherit;
+  }
+  .daytag { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .banner {
+    display: none; margin-top: 10px; border-radius: 10px; padding: 10px 12px;
+    font-size: 13px; background: #e7eceb; color: #55615f;
+  }
+  .banner.show { display: block; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin: 12px 14px 0;
+  }
+  .kid-h { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+  .kid-h .name { font-size: 17px; font-weight: 600; }
+  .grade { font-size: 12px; color: #fff; background: var(--teal); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+  .srow {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f3f2;
+  }
+  .srow:last-of-type { border-bottom: 0; }
+  .sname { font-size: 15px; }
+  .sctrl { display: flex; align-items: center; gap: 6px; }
+  select.sdur {
+    font-size: 15px; font-family: inherit; color: inherit; background: #fff;
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; width: 116px;
+  }
+  .scustom-wrap { display: none; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
+  input.scustom {
+    width: 62px; font-size: 15px; font-family: inherit; color: inherit;
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px;
+  }
+  .ktot {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 14px;
+  }
+  .ktot .lab { color: var(--muted); }
+  .ktot b { font-size: 16px; }
+  .ktot .sub { color: #97a3a1; font-weight: 400; }
+  .ntag { display: block; font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 5px; }
+  textarea {
+    width: 100%; font-size: 16px; font-family: inherit; color: inherit;
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px; min-height: 54px; resize: vertical;
+  }
+  .savebar {
+    position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 42%);
+  }
+  .savebar .inner { max-width: 470px; margin: 0 auto; }
+  .savebar button {
+    width: 100%; background: var(--teal); border: 0; color: #fff; font-size: 17px; font-weight: 600;
+    border-radius: 12px; padding: 15px; cursor: pointer; font-family: inherit;
+  }
+  .savebar button:disabled { opacity: .5; }
+  .savebar button:active:not(:disabled) { background: var(--teal-dark); }
+  .toast {
+    position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(14px);
+    background: var(--ink); color: #fff; font-size: 13px; padding: 11px 18px; border-radius: 12px;
+    opacity: 0; pointer-events: none; transition: all .25s ease; max-width: 90%; text-align: center; line-height: 1.4;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; font-size: 12px; color: #9aa6a4; padding: 22px 16px 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo">Design preview — this is a prototype. Entries here aren’t saved anywhere.</div>
+  <header>
+    <h1>Lopes Homeschool</h1>
+    <p>Daily Work Log 2026–27</p>
+  </header>
+
+  <div class="pad">
+    <div class="datebar">
+      <input type="date" id="d" value="2026-07-13" min="2026-07-13" max="2027-05-28">
+      <span class="daytag" id="day">Mon</span>
+    </div>
+    <div class="banner" id="banner"></div>
+  </div>
+
+  <div id="cards"></div>
+</div>
+
+<div class="savebar"><div class="inner"><button id="save">Save today’s log</button></div></div>
+<div class="toast" id="toast"></div>
+
+<footer>Prototype of a daily homeschool work log.<br>The real version saves straight into a Google Sheet.</footer>
+
+<script>
+  var KIDS = [
+    { key: 'a', name: 'Avery', grade: '4th' },
+    { key: 'r', name: 'Rowan', grade: '3rd' }
+  ];
+  var SUBJECTS = ['Math', 'Language arts', 'Handwriting', 'Reading', 'Science', 'History', 'Other'];
+  var DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var NO_SCHOOL = {
+    '2026-07-16': 'No school — summer break day',
+    '2026-07-17': 'No school — summer break day',
+    '2026-07-20': 'No school — summer break day',
+    '2026-08-10': 'No school',
+    '2026-11-23': 'Holiday — Thanksgiving break',
+    '2026-11-24': 'Holiday — Thanksgiving break',
+    '2026-11-25': 'Holiday — Thanksgiving break',
+    '2026-11-26': 'Holiday — Thanksgiving break',
+    '2026-11-27': 'Holiday — Thanksgiving break',
+    '2026-12-21': 'Holiday — winter break',
+    '2026-12-22': 'Holiday — winter break',
+    '2026-12-23': 'Holiday — winter break',
+    '2026-12-24': 'Holiday — winter break',
+    '2026-12-25': 'Holiday — winter break',
+    '2027-05-21': 'No school'
+  };
+
+  var db = {};
+  var d = document.getElementById('d'),
+      dayEl = document.getElementById('day'),
+      banner = document.getElementById('banner'),
+      cards = document.getElementById('cards'),
+      save = document.getElementById('save'),
+      toast = document.getElementById('toast');
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  KIDS.forEach(function (kid) {
+    var card = el('div', 'card'); card.id = 'card-' + kid.key;
+    var h = el('div', 'kid-h');
+    h.appendChild(el('span', 'name', kid.name));
+    h.appendChild(el('span', 'grade', kid.grade + ' grade'));
+    card.appendChild(h);
+
+    SUBJECTS.forEach(function (s) {
+      var row = el('div', 'srow');
+      row.appendChild(el('span', 'sname', s));
+      var ctrl = el('div', 'sctrl');
+      var sel = document.createElement('select');
+      sel.className = 'sdur';
+      sel.setAttribute('aria-label', s + ' time for ' + kid.name);
+      [['', '—'], ['30', '30 min'], ['60', '60 min'], ['custom', 'Custom…']].forEach(function (o) {
+        var opt = document.createElement('option');
+        opt.value = o[0]; opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      var wrap = el('span', 'scustom-wrap');
+      var ci = document.createElement('input');
+      ci.type = 'number'; ci.min = '0'; ci.step = '5'; ci.placeholder = 'min';
+      ci.className = 'scustom'; ci.setAttribute('aria-label', 'Custom minutes for ' + s + ', ' + kid.name);
+      ci.inputMode = 'numeric';
+      wrap.appendChild(ci); wrap.appendChild(document.createTextNode('min'));
+      ctrl.appendChild(sel); ctrl.appendChild(wrap);
+      row.appendChild(ctrl);
+      card.appendChild(row);
+
+      sel.addEventListener('change', function () {
+        wrap.style.display = sel.value === 'custom' ? 'inline-flex' : 'none';
+        if (sel.value === 'custom') ci.focus();
+        recalc(kid.key);
+      });
+      ci.addEventListener('input', function () { recalc(kid.key); });
+    });
+
+    var tot = el('div', 'ktot');
+    tot.appendChild(el('span', 'lab', kid.name + '’s total'));
+    var val = el('span'); val.id = 'tot-' + kid.key;
+    val.innerHTML = '<span class="sub">Nothing logged yet</span>';
+    tot.appendChild(val);
+    card.appendChild(tot);
+
+    card.appendChild(el('span', 'ntag', 'Notes / work samples saved'));
+    var ta = document.createElement('textarea');
+    ta.id = 'nts-' + kid.key; ta.placeholder = 'What was covered, samples saved…';
+    card.appendChild(ta);
+
+    cards.appendChild(card);
+  });
+
+  function rows(k) { return [].slice.call(document.querySelectorAll('#card-' + k + ' .srow')); }
+  function rowMin(r) {
+    var s = r.querySelector('.sdur').value;
+    if (s === 'custom') { var v = parseFloat(r.querySelector('.scustom').value); return v > 0 ? v : 0; }
+    return s ? +s : 0;
+  }
+  function hrs(m) { return Math.round(m / 60 * 100) / 100; }
+
+  function recalc(k) {
+    var m = 0, n = 0;
+    rows(k).forEach(function (r) { var x = rowMin(r); if (x > 0) { m += x; n++; } });
+    var elv = document.getElementById('tot-' + k);
+    if (m > 0) {
+      elv.innerHTML = '<b>' + hrs(m) + ' hrs</b> <span class="sub">· ' + m + ' min · ' +
+        n + ' subject' + (n > 1 ? 's' : '') + '</span>';
+    } else {
+      elv.innerHTML = '<span class="sub">Nothing logged yet</span>';
+    }
+    return { m: m, n: n };
+  }
+
+  function snap() {
+    var o = {};
+    KIDS.forEach(function (kid) {
+      o[kid.key] = {
+        r: rows(kid.key).map(function (r) {
+          return { s: r.querySelector('.sdur').value, c: r.querySelector('.scustom').value };
+        }),
+        n: document.getElementById('nts-' + kid.key).value
+      };
+    });
+    return o;
+  }
+  function restore(v) {
+    KIDS.forEach(function (kid) {
+      var kv = v && v[kid.key];
+      rows(kid.key).forEach(function (r, i) {
+        var s = r.querySelector('.sdur'), c = r.querySelector('.scustom'), w = r.querySelector('.scustom-wrap');
+        var rv = kv && kv.r[i];
+        s.value = rv ? rv.s : '';
+        c.value = rv ? rv.c : '';
+        w.style.display = s.value === 'custom' ? 'inline-flex' : 'none';
+      });
+      document.getElementById('nts-' + kid.key).value = kv ? kv.n : '';
+      recalc(kid.key);
+    });
+  }
+
+  function dowOf(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).getDay(); }
+  function mdy(iso) { var p = iso.split('-'); return p[1] + '/' + p[2] + '/' + p[0].slice(2); }
+
+  function onDate() {
+    var iso = d.value; if (!iso) return;
+    var dow = dowOf(iso);
+    dayEl.textContent = DAY_NAMES[dow];
+    var weekend = (dow === 0 || dow === 6);
+    if (weekend) {
+      banner.textContent = 'Weekend — not a school day on the calendar.';
+      banner.className = 'banner show';
+    } else if (NO_SCHOOL[iso]) {
+      banner.textContent = NO_SCHOOL[iso] + ' — you can still log work if any happened.';
+      banner.className = 'banner show';
+    } else {
+      banner.className = 'banner';
+    }
+    save.disabled = weekend;
+    restore(db[iso]);
+  }
+
+  function showToast(t) {
+    toast.textContent = t;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  }
+
+  save.addEventListener('click', function () {
+    var iso = d.value;
+    db[iso] = snap();
+    var ta = recalc('a'), tr = recalc('r');
+    showToast('Demo only — nothing saved. In the real app this writes ' +
+      hrs(ta.m) + ' hrs for Avery and ' + hrs(tr.m) + ' hrs for Rowan into the ' + mdy(iso) + ' row.');
+  });
+
+  d.addEventListener('change', onDate);
+  onDate();
+</script>
+</body>
+</html>
